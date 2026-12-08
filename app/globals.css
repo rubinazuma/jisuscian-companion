@@ -102,3 +102,85 @@
     }
   }
 }
+
+/* ---------- Animaciones ---------- */
+/* El contenido solo se oculta si hay JavaScript (la clase "js" la añade un script en <head>). */
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.page-in { animation: page-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float-y { animation: float-y 7s ease-in-out infinite; }
+
+@keyframes fog-drift {
+  from { transform: translate3d(-6%, 0, 0) scale(1.1); }
+  to { transform: translate3d(6%, -3%, 0) scale(1.2); }
+}
+.fog {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 25% 60%, oklch(0.9 0.01 80 / 7%), transparent 70%),
+    radial-gradient(35% 30% at 75% 40%, oklch(0.63 0.17 27 / 8%), transparent 70%),
+    radial-gradient(45% 30% at 55% 85%, oklch(0.9 0.01 80 / 6%), transparent 70%);
+  animation: fog-drift 28s ease-in-out infinite alternate;
+}
+
+@keyframes ember-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12% { opacity: 0.9; }
+  100% { transform: translate3d(var(--dx, 20px), -85vh, 0); opacity: 0; }
+}
+.ember {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 9999px;
+  background: oklch(0.72 0.17 45);
+  box-shadow: 0 0 8px 2px oklch(0.63 0.17 27 / 60%);
+  pointer-events: none;
+  opacity: 0;
+  animation: ember-rise linear infinite;
+}
+
+@keyframes shine {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.text-shine {
+  background: linear-gradient(100deg, currentColor 40%, oklch(0.95 0.05 60) 50%, currentColor 60%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 9s linear infinite;
+}
+
+.lift { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s, box-shadow 0.4s; }
+.lift:hover { transform: translateY(-4px); border-color: oklch(0.63 0.17 27 / 55%); box-shadow: 0 12px 40px -18px oklch(0.63 0.17 27 / 45%); }
+
+.zoom-img { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.zoom-wrap:hover .zoom-img { transform: scale(1.05); }
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal { opacity: 1; transform: none; transition: none; }
+  .page-in, .float-y, .fog, .ember, .text-shine { animation: none; }
+  .ember { display: none; }
+}

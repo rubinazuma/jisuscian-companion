@@ -1,4 +1,5 @@
 import { createPost, listPosts, parsePostInput } from '@/lib/news'
+import { sendNewsEmails } from '@/lib/mail'
 import { fail, json, readJson, requireAdmin, sameOrigin } from '@/lib/http'
 
 export async function GET() {
@@ -17,7 +18,9 @@ export async function POST(req: Request) {
     if (!body) return json({ error: 'Solicitud no válida.' }, 400)
     const parsed = parsePostInput(body)
     if (!parsed.ok) return json({ error: parsed.error }, 400)
-    return json({ post: await createPost(parsed.data) }, 201)
+    const post = await createPost(parsed.data)
+    const mail = body.notify === true ? await sendNewsEmails(post) : null
+    return json({ post, mail }, 201)
   } catch (e) {
     return fail(e)
   }

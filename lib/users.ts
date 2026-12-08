@@ -1,4 +1,4 @@
-import { get, sadd, setNx, smembers } from '@/lib/store'
+import { get, sadd, set, setNx, smembers } from '@/lib/store'
 
 export type StoredUser = {
   email: string
@@ -31,4 +31,15 @@ export async function listUsers() {
     .filter((u): u is StoredUser => Boolean(u))
     .map(({ email, name, createdAt }) => ({ email, name, createdAt }))
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+}
+
+export async function setUnsubscribed(email: string) {
+  await set(`unsub:${email}`, '1')
+}
+
+/** Correos que aceptaron novedades y no se han dado de baja. */
+export async function listSubscriberEmails() {
+  const emails = await smembers('users:index')
+  const flags = await Promise.all(emails.map((e) => get(`unsub:${e}`)))
+  return emails.filter((_, i) => !flags[i])
 }

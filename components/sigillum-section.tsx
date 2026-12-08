@@ -10,17 +10,49 @@ import {
   Swords,
 } from 'lucide-react'
 import { ItchIcon, YouTubeIcon } from '@/components/brand-icons'
+import { GalleryGrid } from '@/components/gallery-grid'
+import { Reveal } from '@/components/reveal'
 import { Eyebrow } from '@/components/eyebrow'
 import { TeaserVideo } from '@/components/teaser-video'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import {
-  gameFacts,
-  gameGenres,
-  gameScreenshots,
-  links,
-  teaser,
-} from '@/lib/site'
+import type { GalleryItem } from '@/lib/gallery'
+import { getT } from '@/lib/lang-server'
+import { gameFacts, gameFactsEn, gameGenres, gameGenresEn, links, teaser } from '@/lib/site'
+
+const featuresEn = [
+  {
+    title: 'Melee combat without a safety net',
+    text: 'Tactical, heavy first-person combat where every blow counts. Manage your stamina well: a missed attack leaves you completely exposed.',
+  },
+  {
+    title: 'Unconventional horror',
+    text: 'No cheap scares. The real terror lies in a ruthless environment, scarce resources and the visceral dread of the 14th century.',
+  },
+  {
+    title: 'Historical RPG depth',
+    text: 'A dark, down-to-earth medieval aesthetic driven by tactical decisions, demanding combat mechanics and survival.',
+  },
+  {
+    title: 'Made in Unreal Engine 5',
+    text: 'Developed solo in UE5, with highly detailed MetaHuman models, hand-made animations and immersive camera physics.',
+  },
+]
+
+const historyEn = [
+  {
+    title: 'Real names',
+    text: 'The places and names in the game are real, not invented: SIGILLUM starts from the history of the area, not from a generic fantasy.',
+  },
+  {
+    title: 'Scans of real structures',
+    text: 'Structures from the Órbigo riverbank are brought into the game from real scans, so what you walk through is anchored in what exists.',
+  },
+  {
+    title: 'A specific territory',
+    text: 'Everything happens on the Órbigo riverbank, in León, in 1348: a recognisable place, not a backdrop map.',
+  },
+]
 
 const features = [
   {
@@ -66,7 +98,11 @@ const history = [
 const subheadingClass =
   'font-serif text-3xl font-semibold tracking-wide md:text-4xl'
 
-export function SigillumSection() {
+export async function SigillumSection({ shots }: { shots: GalleryItem[] }) {
+  const { t, lang } = await getT()
+  const en = lang === 'en'
+  const facts = en ? gameFactsEn : gameFacts
+  const genres = en ? gameGenresEn : gameGenres
   return (
     <section id="sigillum" aria-labelledby="sigillum-titulo" className="border-b">
       <div className="relative isolate overflow-hidden border-b">
@@ -83,7 +119,7 @@ export function SigillumSection() {
         />
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-8 px-6 py-20 text-center md:py-28">
           <Eyebrow>
-            Proyecto en desarrollo
+            {t('Proyecto en desarrollo', 'Project in development')}
             <span className="h-px w-8 bg-brand" aria-hidden="true" />
           </Eyebrow>
           <h2 id="sigillum-titulo">
@@ -95,22 +131,24 @@ export function SigillumSection() {
               className="h-auto w-64 sm:w-80 md:w-96"
             />
           </h2>
-          <ul className="flex flex-wrap justify-center gap-2" aria-label="Géneros">
-            {gameGenres.map((genre) => (
+          <ul className="flex flex-wrap justify-center gap-2" aria-label={t('Géneros', 'Genres')}>
+            {genres.map((genre) => (
               <li key={genre} className="flex">
                 <Badge variant="outline">{genre}</Badge>
               </li>
             ))}
           </ul>
           <p className="font-serif text-2xl leading-snug text-balance italic md:text-3xl">
-            León, 1348. La peste no es solo una enfermedad: es una oscuridad
-            que avanza.
+            {t(
+              'León, 1348. La peste no es solo una enfermedad: es una oscuridad que avanza.',
+              'León, 1348. The plague is not just a disease: it is a darkness that advances.',
+            )}
           </p>
           <p className="leading-relaxed text-pretty text-muted-foreground">
-            SIGILLUM: Las Sombras de Dios es un RPG histórico y survival horror
-            poco convencional que renuncia a las fantasías de poder de siempre.
-            Eres Fray Sancho. No eres un salvador: eres un superviviente
-            enfrentado a una realidad implacable.
+            {t(
+              'SIGILLUM: Las Sombras de Dios es un RPG histórico y survival horror poco convencional que renuncia a las fantasías de poder de siempre. Eres Fray Sancho. No eres un salvador: eres un superviviente enfrentado a una realidad implacable.',
+              'SIGILLUM: Las Sombras de Dios is an unconventional historical RPG and survival horror that gives up the usual power fantasies. You are Friar Sancho. You are no saviour: you are a survivor facing a relentless reality.',
+            )}
           </p>
         </div>
       </div>
@@ -130,36 +168,34 @@ export function SigillumSection() {
           </div>
           <figure className="flex flex-col gap-6 border-l border-brand pl-6 lg:col-span-2">
             <blockquote className="font-serif text-xl leading-relaxed text-pretty italic md:text-2xl">
-              «Pensé que al tomar el hábito de inquisidor, el Señor perdonaría
-              los horrores de mi pasado. Mas al pisar la ribera del Órbigo,
-              solo encuentro silencio. Un silencio oscuro, roto apenas por el
-              ahogo de los moribundos. La peste no perdona a justos ni a
-              pecadores.»
+              {t(
+                '«Pensé que al tomar el hábito de inquisidor, el Señor perdonaría los horrores de mi pasado. Mas al pisar la ribera del Órbigo, solo encuentro silencio. Un silencio oscuro, roto apenas por el ahogo de los moribundos. La peste no perdona a justos ni a pecadores.»',
+                '“I thought that by taking the inquisitor’s habit, the Lord would forgive the horrors of my past. Yet setting foot on the Órbigo riverbank, I find only silence. A dark silence, barely broken by the gasping of the dying. The plague spares neither the just nor the sinners.”',
+              )}
             </blockquote>
             <figcaption className="text-xs font-semibold tracking-[0.25em] text-muted-foreground uppercase">
-              Narración del teaser
+              {t('Narración del teaser', 'Teaser narration')}
             </figcaption>
           </figure>
         </div>
 
         <div className="flex flex-col gap-10">
-          <h3 className={subheadingClass}>Claves del juego</h3>
+          <h3 className={subheadingClass}>{t('Claves del juego', 'Key features')}</h3>
           <ul className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
-            {features.map((feature) => (
-              <li
-                key={feature.title}
-                className="flex flex-col gap-3 border-t pt-6"
-              >
+            {features.map((feature, index) => (
+              <li key={feature.title}>
+              <Reveal delay={index * 100} className="flex flex-col gap-3 border-t pt-6">
                 <feature.icon
                   className="size-6 text-brand"
                   aria-hidden="true"
                 />
                 <h4 className="font-serif text-2xl font-semibold">
-                  {feature.title}
+                  {en ? featuresEn[index].title : feature.title}
                 </h4>
                 <p className="leading-relaxed text-pretty text-muted-foreground">
-                  {feature.text}
+                  {en ? featuresEn[index].text : feature.text}
                 </p>
+              </Reveal>
               </li>
             ))}
           </ul>
@@ -167,53 +203,40 @@ export function SigillumSection() {
 
         <div id="historia" className="flex flex-col gap-10">
           <div className="flex max-w-3xl flex-col gap-4">
-            <h3 className={subheadingClass}>Una historia con raíces reales</h3>
+            <h3 className={subheadingClass}>{t('Una historia con raíces reales', 'A story with real roots')}</h3>
             <p className="leading-relaxed text-pretty text-muted-foreground">
-              SIGILLUM no se inventa su mundo: se apoya en la historia y en el territorio de la
-              ribera del Órbigo, en León. La precisión histórica es parte del juego, no un adorno.
+              {t(
+                'SIGILLUM no se inventa su mundo: se apoya en la historia y en el territorio de la ribera del Órbigo, en León. La precisión histórica es parte del juego, no un adorno.',
+                'SIGILLUM does not invent its world: it builds on the history and territory of the Órbigo riverbank, in León. Historical accuracy is part of the game, not decoration.',
+              )}
             </p>
           </div>
           <ul className="grid gap-x-12 gap-y-10 sm:grid-cols-3">
-            {history.map((item) => (
-              <li key={item.title} className="flex flex-col gap-3 border-t pt-6">
+            {history.map((item, index) => (
+              <li key={item.title}>
+              <Reveal delay={index * 100} className="flex flex-col gap-3 border-t pt-6">
                 <item.icon className="size-6 text-brand" aria-hidden="true" />
-                <h4 className="font-serif text-2xl font-semibold">{item.title}</h4>
-                <p className="leading-relaxed text-pretty text-muted-foreground">{item.text}</p>
+                <h4 className="font-serif text-2xl font-semibold">{en ? historyEn[index].title : item.title}</h4>
+                <p className="leading-relaxed text-pretty text-muted-foreground">{en ? historyEn[index].text : item.text}</p>
+              </Reveal>
               </li>
             ))}
           </ul>
         </div>
 
         <div className="flex flex-col gap-10">
-          <h3 className={subheadingClass}>Capturas</h3>
-          <ul className="grid gap-6 sm:grid-cols-2">
-            {gameScreenshots.map((shot) => (
-              <li key={shot.src}>
-                <figure className="flex flex-col gap-3">
-                  <Image
-                    src={shot.src}
-                    alt={shot.alt}
-                    width={shot.width}
-                    height={shot.height}
-                    sizes="(min-width: 640px) 50vw, 100vw"
-                    className="aspect-video w-full rounded-lg border object-cover"
-                  />
-                  <figcaption className="text-sm leading-relaxed text-muted-foreground">
-                    {shot.caption}
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
+          <h3 className={subheadingClass}>{t('Capturas', 'Screenshots')}</h3>
+          <GalleryGrid items={shots} />
         </div>
 
         <div className="grid gap-12 md:grid-cols-2 md:gap-16">
           <div className="flex flex-col items-start gap-6">
-            <h3 className={subheadingClass}>Sigue el desarrollo</h3>
+            <h3 className={subheadingClass}>{t('Sigue el desarrollo', 'Follow the development')}</h3>
             <p className="leading-relaxed text-pretty text-muted-foreground">
-              SIGILLUM está en plena producción. Publicamos avances, devlogs y
-              vídeos a medida que el juego toma forma: el primero, dedicado al
-              combate pesado con espada.
+              {t(
+                'SIGILLUM está en plena producción. Publicamos avances, devlogs y vídeos a medida que el juego toma forma: el primero, dedicado al combate pesado con espada.',
+                'SIGILLUM is in full production. We publish updates, devlogs and videos as the game takes shape: the first one is about heavy sword combat.',
+              )}
             </p>
             <div className="flex flex-wrap gap-3">
               <Button
@@ -225,7 +248,7 @@ export function SigillumSection() {
                 }
               >
                 <ItchIcon data-icon="inline-start" />
-                Página en itch.io
+                {t('Página en itch.io', 'itch.io page')}
               </Button>
               <Button
                 size="lg"
@@ -241,7 +264,7 @@ export function SigillumSection() {
                 }
               >
                 <YouTubeIcon data-icon="inline-start" />
-                Canal de YouTube
+                {t('Canal de YouTube', 'YouTube channel')}
               </Button>
               <Button
                 size="lg"
@@ -256,7 +279,7 @@ export function SigillumSection() {
                   />
                 }
               >
-                Leer el devlog
+                {t('Leer el devlog', 'Read the devlog')}
                 <ArrowUpRight data-icon="inline-end" />
               </Button>
             </div>
@@ -264,10 +287,10 @@ export function SigillumSection() {
 
           <div className="flex flex-col gap-4">
             <h3 className="text-xs font-semibold tracking-[0.25em] text-muted-foreground uppercase">
-              Ficha técnica
+              {t('Ficha técnica', 'Fact sheet')}
             </h3>
             <dl className="flex flex-col divide-y border-y">
-              {gameFacts.map((fact) => (
+              {facts.map((fact) => (
                 <div
                   key={fact.term}
                   className="flex items-baseline justify-between gap-6 py-3"

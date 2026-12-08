@@ -7,7 +7,7 @@ const base =
     : 'http://localhost:3000')
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ['', '/aviso-legal', '/privacidad'].map((path) => ({
+  return ['', '/sigillum', '/personajes', '/noticias', '/profesionales', '/contacto', '/aviso-legal', '/privacidad'].map((path) => ({
     url: `${base}${path}`,
     lastModified: new Date(),
   }))

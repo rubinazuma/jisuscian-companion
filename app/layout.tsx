@@ -2,6 +2,10 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Cormorant_Garamond, Montserrat } from 'next/font/google'
 import { AuthProvider } from '@/components/auth-provider'
+import { LangProvider } from '@/components/lang-provider'
+import { getLang } from '@/lib/lang-server'
+import { SiteFooter } from '@/components/site-footer'
+import { SiteHeader } from '@/components/site-header'
 import './globals.css'
 
 const montserrat = Montserrat({
@@ -18,9 +22,20 @@ const cormorant = Cormorant_Garamond({
   display: 'swap',
 })
 
-const title = 'JisuscianGames — Estudio indie de videojuegos en Bilbao'
-const description =
-  'JisuscianGames es un estudio independiente de videojuegos de Bilbao, Bizkaia. Desarrollamos SIGILLUM: Las Sombras de Dios, un survival horror y RPG histórico ambientado en la Peste Negra de 1348.'
+const texts = {
+  es: {
+    title: 'JisuscianGames — Estudio indie de videojuegos en Bilbao',
+    description:
+      'JisuscianGames es un estudio independiente de videojuegos de Bilbao, Bizkaia. Desarrollamos SIGILLUM: Las Sombras de Dios, un survival horror y RPG histórico ambientado en la Peste Negra de 1348.',
+    locale: 'es_ES',
+  },
+  en: {
+    title: 'JisuscianGames — Indie game studio from Bilbao',
+    description:
+      'JisuscianGames is an independent game studio from Bilbao, Spain. We are making SIGILLUM: Las Sombras de Dios (The Shadows of God), a historical survival horror RPG set during the Black Death of 1348.',
+    locale: 'en_GB',
+  },
+} as const
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
@@ -28,7 +43,9 @@ const siteUrl =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : 'http://localhost:3000')
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const { title, description, locale } = texts[await getLang()]
+  return {
   metadataBase: new URL(siteUrl),
   alternates: { canonical: '/' },
   title,
@@ -47,7 +64,7 @@ export const metadata: Metadata = {
     title,
     description,
     siteName: 'JisuscianGames',
-    locale: 'es_ES',
+    locale,
     type: 'website',
     images: [
       {
@@ -69,6 +86,7 @@ export const metadata: Metadata = {
     icon: '/icon.png',
     apple: '/apple-icon.png',
   },
+  }
 }
 
 export const viewport: Viewport = {
@@ -76,18 +94,29 @@ export const viewport: Viewport = {
   themeColor: '#0b0a09',
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const lang = await getLang()
   return (
     <html
-      lang="es"
+      lang={lang}
+      suppressHydrationWarning
       className={`dark ${montserrat.variable} ${cormorant.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="font-sans antialiased">
-        <AuthProvider>{children}</AuthProvider>
+        <LangProvider initial={lang}>
+          <AuthProvider>
+            <SiteHeader />
+            {children}
+            <SiteFooter />
+          </AuthProvider>
+        </LangProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

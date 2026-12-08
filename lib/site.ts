@@ -1,9 +1,10 @@
 export const navLinks = [
-  { label: 'Estudio', href: '#estudio' },
-  { label: 'SIGILLUM', href: '#sigillum' },
-  { label: 'Noticias', href: '#noticias' },
-  { label: 'Profesionales', href: '#profesionales' },
-  { label: 'Contacto', href: '#contacto' },
+  { label: 'Inicio', en: 'Home', href: '/' },
+  { label: 'SIGILLUM', en: 'SIGILLUM', href: '/sigillum' },
+  { label: 'Personajes', en: 'Characters', href: '/personajes' },
+  { label: 'Noticias', en: 'News', href: '/noticias' },
+  { label: 'Profesionales', en: 'Professionals', href: '/profesionales' },
+  { label: 'Contacto', en: 'Contact', href: '/contacto' },
 ] as const
 
 export const links = {
@@ -11,6 +12,7 @@ export const links = {
   teaser: 'https://www.youtube.com/watch?v=nCghax5aI8E',
   x: 'https://x.com/jisusciangames',
   tiktok: 'https://www.tiktok.com/@jisuscian.games',
+  instagram: 'https://www.instagram.com/jisusciangames/',
   reddit: 'https://www.reddit.com/user/OddLibrarian4204',
   itch: 'https://jisuciangames.itch.io/sigillumsombrasdedios',
   devlog: 'https://jisuciangames.itch.io/sigillumsombrasdedios/devlog',
@@ -100,3 +102,39 @@ export const legal: { holder: string; taxId: string; address: string } = {
   taxId: '', // NIF / CIF
   address: '', // Domicilio
 }
+
+/* ---------- Versiones en inglés ---------- */
+export const studioFactsEn = [
+  { term: 'Team', detail: '1 developer and 1 collaborator' },
+  { term: 'Base', detail: 'Bilbao, Biscay' },
+  { term: 'Engine', detail: 'Unreal Engine 5' },
+  { term: 'In development', detail: 'SIGILLUM: Las Sombras de Dios' },
+] as const
+
+export const studioPrinciplesEn = [
+  {
+    title: 'Ambition',
+    text: 'We aim high. We would rather take on a demanding project that makes us grow than a comfortable one that says nothing.',
+  },
+  {
+    title: 'Passion',
+    text: 'We are players before we are developers. We make the games we would like to play.',
+  },
+  {
+    title: 'Independence',
+    text: 'No big structures: quick decisions, direct contact and total creative freedom.',
+  },
+] as const
+
+export const gameGenresEn = ['Survival horror', 'RPG', 'Historical'] as const
+
+export const gameFactsEn = [
+  { term: 'Genre', detail: 'Survival horror · RPG · Historical' },
+  { term: 'Setting', detail: 'León, 1348 — the Black Death' },
+  { term: 'Territory', detail: 'Órbigo riverbank (León, Spain)' },
+  { term: 'Protagonist', detail: 'Friar Sancho' },
+  { term: 'Perspective', detail: 'First person' },
+  { term: 'Mode', detail: 'Single player' },
+  { term: 'Engine', detail: 'Unreal Engine 5' },
+  { term: 'Status', detail: 'In development (pre-alpha)' },
+] as const

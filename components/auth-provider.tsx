@@ -1,5 +1,6 @@
 'use client'
 
+import { useLang } from '@/components/lang-provider'
 import {
   createContext,
   useCallback,
@@ -124,6 +125,7 @@ function AuthSheet({
   onOpenChange: (o: boolean) => void
   onSuccess: (u: SessionUser) => void
 }) {
+  const { t } = useLang()
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [consent, setConsent] = useState(false)
@@ -179,36 +181,36 @@ function AuthSheet({
       <SheetContent side="right">
         <SheetHeader>
           <SheetTitle className="text-xs font-semibold tracking-[0.3em] text-muted-foreground uppercase">
-            {mode === 'login' ? 'Acceder' : 'Crear cuenta'}
+            {mode === 'login' ? t('Acceder', 'Sign in') : t('Crear cuenta', 'Create account')}
           </SheetTitle>
           <SheetDescription className="text-sm text-muted-foreground">
             {mode === 'login'
-              ? 'Entra con tu correo electrónico y tu contraseña.'
-              : 'Regístrate con tu correo para seguir las novedades de SIGILLUM.'}
+              ? t('Entra con tu correo electrónico y tu contraseña.', 'Sign in with your email and password.')
+              : t('Regístrate con tu correo para seguir las novedades de SIGILLUM.', 'Sign up with your email to follow SIGILLUM news.')}
           </SheetDescription>
         </SheetHeader>
 
         <div className="flex gap-2 px-4">
-          {tab('login', 'Acceder')}
-          {tab('register', 'Crear cuenta')}
+          {tab('login', t('Acceder', 'Sign in'))}
+          {tab('register', t('Crear cuenta', 'Create account'))}
         </div>
 
         <form onSubmit={submit} className="flex flex-col gap-4 px-4 pb-6" noValidate>
           {mode === 'register' && (
-            <Field label="Nombre (opcional)">
+            <Field label={t('Nombre (opcional)', 'Name (optional)')}>
               <Input name="name" autoComplete="nickname" maxLength={60} />
             </Field>
           )}
           {mode === 'login' ? (
-            <Field label="Correo electrónico">
+            <Field label={t('Correo electrónico', 'Email')}>
               <Input name="identifier" autoComplete="username" required />
             </Field>
           ) : (
-            <Field label="Correo electrónico">
+            <Field label={t('Correo electrónico', 'Email')}>
               <Input name="email" type="email" autoComplete="email" required />
             </Field>
           )}
-          <Field label="Contraseña" hint={mode === 'register' ? 'Mínimo 8 caracteres.' : undefined}>
+          <Field label={t('Contraseña', 'Password')} hint={mode === 'register' ? t('Mínimo 8 caracteres.', 'At least 8 characters.') : undefined}>
             <Input
               name="password"
               type="password"
@@ -227,12 +229,14 @@ function AuthSheet({
                 className="mt-0.5 size-4 shrink-0 accent-[var(--brand)]"
               />
               <span>
-                Acepto que JisuscianGames guarde mi correo para crear mi cuenta y enviarme
-                novedades del juego, según la{' '}
+                {t(
+                  'Acepto que JisuscianGames guarde mi correo para crear mi cuenta y enviarme novedades del juego, según la ',
+                  'I agree that JisuscianGames stores my email to create my account and send me game news, according to the ',
+                )}
                 <a href="/privacidad" target="_blank" rel="noopener" className="underline">
-                  política de privacidad
+                  {t('política de privacidad', 'privacy policy')}
                 </a>
-                .
+                {t(' (en castellano).', ' (in Spanish).')}
               </span>
             </label>
           )}
@@ -244,7 +248,7 @@ function AuthSheet({
           )}
 
           <Button type="submit" size="lg" className="h-11" disabled={busy}>
-            {busy ? 'Un momento…' : mode === 'login' ? 'Acceder' : 'Crear cuenta'}
+            {busy ? t('Un momento…', 'One moment…') : mode === 'login' ? t('Acceder', 'Sign in') : t('Crear cuenta', 'Create account')}
           </Button>
         </form>
       </SheetContent>

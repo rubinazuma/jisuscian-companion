@@ -24,6 +24,9 @@ const b64 = (b: Buffer | string) => Buffer.from(b).toString('base64url')
 const sign = (payload: string) =>
   crypto.createHmac('sha256', secret()).update(payload).digest('base64url')
 
+/** Token firmado para el enlace de baja de un correo. */
+export const unsubToken = (email: string) => sign(`unsub:${email.trim().toLowerCase()}`)
+
 /** Formato: salt:hash (hex), scrypt. */
 export function hashPassword(password: string) {
   const salt = crypto.randomBytes(16)

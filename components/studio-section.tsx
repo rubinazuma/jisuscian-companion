@@ -1,36 +1,42 @@
 import { Eyebrow } from '@/components/eyebrow'
-import { studioFacts, studioPrinciples } from '@/lib/site'
+import { Reveal } from '@/components/reveal'
+import { getT } from '@/lib/lang-server'
+import { studioFacts, studioFactsEn, studioPrinciples, studioPrinciplesEn } from '@/lib/site'
 
-export function StudioSection() {
+export async function StudioSection() {
+  const { t, lang } = await getT()
+  const facts = lang === 'en' ? studioFactsEn : studioFacts
+  const principles = lang === 'en' ? studioPrinciplesEn : studioPrinciples
   return (
     <section id="estudio" aria-labelledby="estudio-titulo" className="border-b">
       <div className="mx-auto flex max-w-6xl flex-col gap-16 px-6 py-20 md:py-28">
         <div className="grid gap-12 md:grid-cols-2 md:gap-16">
           <div className="flex flex-col gap-6">
-            <Eyebrow>Quiénes somos</Eyebrow>
+            <Eyebrow>{t('Quiénes somos', 'Who we are')}</Eyebrow>
             <h2
               id="estudio-titulo"
               className="text-3xl font-extrabold tracking-tight text-balance md:text-4xl"
             >
-              Hacemos los juegos a los que queremos jugar.
+              {t('Hacemos los juegos a los que queremos jugar.', 'We make the games we want to play.')}
             </h2>
             <div className="flex flex-col gap-4 leading-relaxed text-pretty text-muted-foreground">
               <p>
-                JisuscianGames es un estudio independiente de videojuegos
-                ubicado en Bilbao, Bizkaia. Somos un equipo muy pequeño: un
-                único desarrollador y un colaborador.
+                {t(
+                  'JisuscianGames es un estudio independiente de videojuegos ubicado en Bilbao, Bizkaia. Somos un equipo muy pequeño: un único desarrollador y un colaborador.',
+                  'JisuscianGames is an independent game studio based in Bilbao, Biscay. We are a very small team: a single developer and one collaborator.',
+                )}
               </p>
               <p>
-                Lo que nos falta en tamaño lo ponemos en ambición. Nos
-                apasionan los videojuegos y creemos que un equipo diminuto
-                puede levantar mundos con identidad propia, cuidando cada
-                detalle del diseño, la ambientación y la jugabilidad.
+                {t(
+                  'Lo que nos falta en tamaño lo ponemos en ambición. Nos apasionan los videojuegos y creemos que un equipo diminuto puede levantar mundos con identidad propia, cuidando cada detalle del diseño, la ambientación y la jugabilidad.',
+                  'What we lack in size we make up for in ambition. We love games and believe a tiny team can build worlds with their own identity, caring for every detail of design, atmosphere and gameplay.',
+                )}
               </p>
             </div>
           </div>
 
           <dl className="flex flex-col divide-y border-y self-start md:mt-10">
-            {studioFacts.map((fact) => (
+            {facts.map((fact) => (
               <div
                 key={fact.term}
                 className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
@@ -44,8 +50,9 @@ export function StudioSection() {
           </dl>
         </div>
 
+        <Reveal>
         <ul className="grid gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-3">
-          {studioPrinciples.map((principle, index) => (
+          {principles.map((principle, index) => (
             <li
               key={principle.title}
               className="flex flex-col gap-3 bg-background p-6 md:p-8"
@@ -65,6 +72,7 @@ export function StudioSection() {
             </li>
           ))}
         </ul>
+        </Reveal>
       </div>
     </section>
   )

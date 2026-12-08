@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { Play } from 'lucide-react'
+import { useLang } from '@/components/lang-provider'
 
 type Start = 'auto' | 'click'
 
@@ -15,6 +16,7 @@ export function TeaserVideo({
   title: string
   poster: string
 }) {
+  const { t } = useLang()
   const [start, setStart] = useState<Start | null>(null)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -53,7 +55,7 @@ export function TeaserVideo({
         <button
           type="button"
           onClick={() => setStart('click')}
-          aria-label={`Reproducir vídeo: ${title}`}
+          aria-label={`${t('Reproducir vídeo', 'Play video')}: ${title}`}
           className="group absolute inset-0 flex size-full items-center justify-center outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset"
         >
           <Image

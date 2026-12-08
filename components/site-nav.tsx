@@ -9,9 +9,9 @@ import { navLinks } from '@/lib/site'
 
 export function useTabs() {
   const { user } = useAuth()
-  return user?.role === 'admin'
-    ? [...navLinks, { label: 'Admin', en: 'Admin', href: '/admin' } as const]
-    : navLinks
+  if (user?.role === 'admin') return [...navLinks, { label: 'Admin', en: 'Admin', href: '/admin' } as const]
+  if (user) return [...navLinks, { label: 'Mi perfil', en: 'My profile', href: '/perfil' } as const]
+  return navLinks
 }
 
 export function isActive(pathname: string, href: string) {

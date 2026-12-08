@@ -195,6 +195,15 @@ function AuthSheet({
           {tab('register', t('Crear cuenta', 'Create account'))}
         </div>
 
+        {mode === 'register' && (
+          <p className="mx-4 rounded-md border border-brand/40 bg-brand/10 px-3 py-2 text-sm">
+            {t(
+              'Al crear tu cuenta recibes automáticamente el Pack de Bienvenida: Senda del Errante (caballo Snowcap y Espada del Errante).',
+              'Create your account and automatically get the Welcome Pack: Path of the Wanderer (Snowcap horse and Wanderer’s Sword).',
+            )}
+          </p>
+        )}
+
         <form onSubmit={submit} className="flex flex-col gap-4 px-4 pb-6" noValidate>
           {mode === 'register' && (
             <Field label={t('Nombre (opcional)', 'Name (optional)')}>

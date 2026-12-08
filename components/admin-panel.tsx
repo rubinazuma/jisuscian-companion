@@ -29,7 +29,7 @@ const galleryLabels: Record<GalleryKey, string> = {
   'fray-sancho': 'Personajes · Fray Sancho',
   antruejo: 'Personajes · Antruejo',
 }
-type Tab = 'posts' | 'images' | 'subs'
+type Tab = 'posts' | 'images' | 'subs' | 'rewards'
 
 async function api(url: string, method: string, body?: unknown) {
   const res = await fetch(url, {
@@ -63,6 +63,7 @@ export function AdminPanel() {
     { id: 'posts', label: 'Publicaciones' },
     { id: 'images', label: 'Imágenes de la web' },
     { id: 'subs', label: 'Suscriptores' },
+    { id: 'rewards', label: 'Recompensas' },
   ]
 
   return (
@@ -93,6 +94,7 @@ export function AdminPanel() {
       {tab === 'posts' && <PostsTab />}
       {tab === 'images' && <ImagesTab />}
       {tab === 'subs' && <SubsTab />}
+      {tab === 'rewards' && <RewardsTab />}
     </div>
   )
 }
@@ -438,6 +440,64 @@ function SubsTab() {
         ))}
         {subs.length === 0 && <li className="p-3 text-sm text-muted-foreground">Todavía no hay suscriptores.</li>}
       </ul>
+    </div>
+  )
+}
+
+/* ---------- Recompensas: quién las tiene ---------- */
+type RewardOwners = {
+  id: string
+  title: string
+  until: string
+  totalUsers: number
+  owners: { n: number; name: string; email: string; createdAt: string }[]
+}
+
+function RewardsTab() {
+  const [list, setList] = useState<RewardOwners[] | null>(null)
+  const [err, setErr] = useState('')
+  useEffect(() => {
+    api('/api/admin/rewards', 'GET').then((d) => setList(d.rewards)).catch((e) => setErr((e as Error).message))
+  }, [])
+
+  function csv(r: RewardOwners) {
+    const esc = (v: string) => `"${v.replace(/"/g, '""')}"`
+    const rows = ['n,nombre,email,fecha_registro', ...r.owners.map((o) => [o.n, esc(o.name), esc(o.email), o.createdAt].join(','))]
+    const url = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv' }))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `${r.id}.csv`
+    a.click()
+    URL.revokeObjectURL(url)
+  }
+
+  if (err) return <p role="alert" className="text-sm text-destructive">{err}</p>
+  if (!list) return <p className="text-muted-foreground">Cargando…</p>
+  return (
+    <div className="flex flex-col gap-10">
+      {list.map((r) => (
+        <section key={r.id} className="flex flex-col gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-semibold">{r.title}</h2>
+              <p className="text-sm text-muted-foreground">
+                {r.owners.length} de {r.totalUsers} cuentas la tienen · registro hasta el{' '}
+                {new Date(r.until).toLocaleDateString('es-ES')}
+              </p>
+            </div>
+            <Button size="sm" variant="outline" disabled={!r.owners.length} onClick={() => csv(r)}>Descargar CSV</Button>
+          </div>
+          <ul className="divide-y rounded-lg border">
+            {r.owners.length === 0 && <li className="p-3 text-sm text-muted-foreground">Nadie todavía.</li>}
+            {r.owners.map((o) => (
+              <li key={o.email} className="flex flex-wrap justify-between gap-2 p-3 text-sm">
+                <span>#{o.n} · {o.name} · {o.email}</span>
+                <span className="text-muted-foreground">{new Date(o.createdAt).toLocaleDateString('es-ES')}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   )
 }

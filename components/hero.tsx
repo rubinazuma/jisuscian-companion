@@ -57,7 +57,7 @@ export async function Hero() {
             width={1100}
             height={1009}
             priority
-            className="float-y h-auto w-44 drop-shadow-[0_0_40px_oklch(0.63_0.17_27/25%)] sm:w-56 md:w-full md:max-w-sm"
+            className="float-y h-auto w-44 glow sm:w-56 md:w-full md:max-w-sm"
           />
         </div>
       </div>

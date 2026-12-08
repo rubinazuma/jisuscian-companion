@@ -138,9 +138,9 @@ html.js .reveal.in {
   inset: -20%;
   pointer-events: none;
   background:
-    radial-gradient(40% 35% at 25% 60%, oklch(0.9 0.01 80 / 7%), transparent 70%),
-    radial-gradient(35% 30% at 75% 40%, oklch(0.63 0.17 27 / 8%), transparent 70%),
-    radial-gradient(45% 30% at 55% 85%, oklch(0.9 0.01 80 / 6%), transparent 70%);
+    radial-gradient(40% 35% at 25% 60%, rgba(230,225,215,0.07), transparent 70%),
+    radial-gradient(35% 30% at 75% 40%, rgba(200,70,50,0.08), transparent 70%),
+    radial-gradient(45% 30% at 55% 85%, rgba(230,225,215,0.06), transparent 70%);
   animation: fog-drift 28s ease-in-out infinite alternate;
 }
 
@@ -153,8 +153,8 @@ html.js .reveal.in {
   position: absolute;
   bottom: -10px;
   border-radius: 9999px;
-  background: oklch(0.72 0.17 45);
-  box-shadow: 0 0 8px 2px oklch(0.63 0.17 27 / 60%);
+  background: rgb(230,130,60);
+  box-shadow: 0 0 8px 2px rgba(200,70,50,0.6);
   pointer-events: none;
   opacity: 0;
   animation: ember-rise linear infinite;
@@ -165,7 +165,7 @@ html.js .reveal.in {
   to { background-position: -200% 0; }
 }
 .text-shine {
-  background: linear-gradient(100deg, currentColor 40%, oklch(0.95 0.05 60) 50%, currentColor 60%);
+  background: linear-gradient(100deg, currentColor 40%, rgb(250,235,215) 50%, currentColor 60%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -174,7 +174,7 @@ html.js .reveal.in {
 }
 
 .lift { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s, box-shadow 0.4s; }
-.lift:hover { transform: translateY(-4px); border-color: oklch(0.63 0.17 27 / 55%); box-shadow: 0 12px 40px -18px oklch(0.63 0.17 27 / 45%); }
+.lift:hover { transform: translateY(-4px); border-color: rgba(200,70,50,0.55); box-shadow: 0 12px 40px -18px rgba(200,70,50,0.45); }
 
 .zoom-img { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
 .zoom-wrap:hover .zoom-img { transform: scale(1.05); }
@@ -184,3 +184,5 @@ html.js .reveal.in {
   .page-in, .float-y, .fog, .ember, .text-shine { animation: none; }
   .ember { display: none; }
 }
+
+.glow { filter: drop-shadow(0 0 40px rgba(200, 70, 50, 0.25)); }

@@ -70,33 +70,62 @@ export const gameFacts = [
 
 export const gameScreenshots = [
   {
-    src: '/images/sigillum/aldea-niebla.jpg',
-    width: 1179,
-    height: 664,
-    alt: 'Vista en primera persona, espada en mano, de un puente de madera que lleva a una aldea medieval cubierta de niebla',
-    caption:
-      'Santiago del Molinillo entre la niebla, con los indicadores de salud, aguante, cordura y fe.',
+    src: '/images/sigillum/combate.webp',
+    alt: 'Vista en primera persona: el jugador, con espada en mano, se enfrenta a un soldado con casco entre árboles y espigas',
+    caption: 'Combate en primera persona en los campos de la ribera.',
   },
   {
-    src: '/images/sigillum/dialogo-mendo.jpg',
-    width: 1800,
-    height: 971,
-    alt: 'Un aldeano vestido de oscuro habla con el jugador frente a unos arcos de piedra',
-    caption: 'Conversación con Mendo durante la misión «El descenso a la Ribera».',
+    src: '/images/sigillum/bosque-rayos.webp',
+    alt: 'Bosque con rayos de luz que atraviesan la niebla sobre hierbas doradas',
+    caption: 'El bosque al amanecer, con luz volumétrica y niebla.',
   },
   {
-    src: '/images/sigillum/fray-sancho.jpg',
-    width: 874,
-    height: 459,
-    alt: 'Menú de ajustes del juego junto al retrato de un hombre con barba y capucha azul',
-    caption: 'Menú de ajustes de la pre-alfa.',
+    src: '/images/sigillum/casa-niebla.webp',
+    alt: 'Casa de piedra con un farol encendido entre la niebla, rodeada de árboles y hierba alta',
+    caption: 'Una casa aislada y su farol en plena niebla.',
   },
   {
-    src: '/images/sigillum/iglesia.jpg',
-    width: 936,
-    height: 546,
-    alt: 'Torre de piedra de una iglesia rural a contraluz, rodeada de árboles',
-    caption: 'La torre de la iglesia a contraluz.',
+    src: '/images/sigillum/ciervos-bosque.webp',
+    alt: 'Dos ciervos pastando en un bosque neblinoso atravesado por haces de luz',
+    caption: 'Fauna del bosque: ciervos entre la bruma.',
+  },
+  {
+    src: '/images/sigillum/dialogo-taller.webp',
+    alt: 'Conversación con un artesano calvo, con un menú de cuatro opciones de diálogo en castellano antiguo',
+    caption: 'Sistema de diálogo con un talabartero de Astorga (gameplay y gráficos no definitivos).',
+  },
+] as const
+
+export const astorgaShots = [
+  {
+    src: '/images/sigillum/astorga-torre-aerea.webp',
+    alt: 'Vista aérea de una torre almenada de piedra rodeada de casas con tejados de teja roja',
+    caption: 'Vista aérea de una torre de Astorga entre los tejados del casco urbano.',
+  },
+  {
+    src: '/images/sigillum/astorga-soportal.webp',
+    alt: 'Soportal de madera ante un edificio de sillería con estandartes y una escalera de entrada',
+    caption: 'Soportal y edificio de sillería con los estandartes del reino.',
+  },
+  {
+    src: '/images/sigillum/astorga-plaza.webp',
+    alt: 'Rincón de una plaza con mesa y bancos de madera ante una puerta en arco y una muralla',
+    caption: 'Una esquina de la plaza, con la muralla al fondo.',
+  },
+  {
+    src: '/images/sigillum/astorga-tejados.webp',
+    alt: 'Tejados de teja y casas de piedra de la ciudad vistos desde lo alto, con la muralla en la niebla',
+    caption: 'Los tejados de la ciudad, con la muralla en el horizonte.',
+  },
+  {
+    src: '/images/sigillum/astorga-herreria.webp',
+    alt: 'Calle empedrada con una casa de entramado de madera, un yunque y brasas ante una herrería',
+    caption: 'Calle de la herrería, con casas de entramado.',
+  },
+  {
+    src: '/images/sigillum/astorga-casa-paja.webp',
+    alt: 'Casa con tejado de paja, barriles, cubas de madera y pieles puestas a secar',
+    caption: 'Casa de techumbre de paja con barriles y pieles al sol.',
   },
 ] as const
 

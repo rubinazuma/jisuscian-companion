@@ -1,10 +1,11 @@
 import { get, set } from '@/lib/store'
-import { gameScreenshots } from '@/lib/site'
+import { astorgaShots, gameScreenshots } from '@/lib/site'
 
-export const galleryKeys = ['sigillum', 'fray-sancho', 'antruejo'] as const
+export const galleryKeys = ['sigillum', 'astorga', 'fray-sancho', 'antruejo'] as const
 export type GalleryKey = (typeof galleryKeys)[number]
 export const galleryLabels: Record<GalleryKey, string> = {
   sigillum: 'SIGILLUM · Capturas',
+  astorga: 'SIGILLUM · Astorga 1:1',
   'fray-sancho': 'Personajes · Fray Sancho',
   antruejo: 'Personajes · Antruejo',
 }
@@ -20,31 +21,70 @@ export type GalleryItem = {
 
 const defaultsEn = [
   {
-    alt: 'First-person view, sword in hand, of a wooden bridge leading to a medieval village covered in mist',
-    caption: 'Santiago del Molinillo in the mist, with the health, stamina, sanity and faith indicators.',
+    alt: 'First-person view: the player, sword in hand, faces a helmeted soldier among trees and wheat ears',
+    caption: 'First-person combat in the fields of the riverbank.',
   },
   {
-    alt: 'A villager dressed in dark clothes talks to the player in front of stone arches',
-    caption: 'Conversation with Mendo during the quest “El descenso a la Ribera”.',
+    alt: 'Forest with rays of light cutting through the mist over golden grass',
+    caption: 'The forest at dawn, with volumetric light and mist.',
   },
   {
-    alt: 'The game settings menu next to the portrait of a bearded man in a blue hood',
-    caption: 'Pre-alpha settings menu.',
+    alt: 'Stone house with a lit lantern in the mist, surrounded by trees and tall grass',
+    caption: 'A lone house and its lantern in thick fog.',
   },
   {
-    alt: 'Stone tower of a rural church against the light, surrounded by trees',
-    caption: 'The church tower against the light.',
+    alt: 'Two deer grazing in a misty forest crossed by beams of light',
+    caption: 'Forest wildlife: deer in the haze.',
+  },
+  {
+    alt: 'Conversation with a bald craftsman, with a four-option dialogue menu in old Spanish',
+    caption: 'Dialogue system with a saddler of Astorga (gameplay and graphics not final).',
+  },
+]
+
+const astorgaEn = [
+  {
+    alt: 'Aerial view of a crenellated stone tower surrounded by red-tiled houses',
+    caption: 'Aerial view of a tower of Astorga among the rooftops of the town.',
+  },
+  {
+    alt: 'Wooden porch in front of an ashlar building with banners and an entrance stair',
+    caption: 'Porch and ashlar building with the banners of the kingdom.',
+  },
+  {
+    alt: 'Corner of a square with a wooden table and benches before an arched door and a city wall',
+    caption: 'A corner of the square, with the wall in the background.',
+  },
+  {
+    alt: 'Tiled roofs and stone houses of the city seen from above, with the wall in the mist',
+    caption: 'The rooftops of the city, with the wall on the horizon.',
+  },
+  {
+    alt: 'Cobbled street with a half-timbered house, an anvil and embers in front of a smithy',
+    caption: 'Smithy street, with half-timbered houses.',
+  },
+  {
+    alt: 'Thatched-roof house with barrels, wooden troughs and hides drying in the sun',
+    caption: 'Thatched house with barrels and hides drying in the sun.',
   },
 ]
 
 const defaults: Record<GalleryKey, GalleryItem[]> = {
   sigillum: gameScreenshots.map((s, i) => ({
-    id: `base-${i}`,
+    id: `shot-${i}`,
     src: s.src,
     alt: s.alt,
     altEn: defaultsEn[i]?.alt,
     caption: s.caption,
     captionEn: defaultsEn[i]?.caption,
+  })),
+  astorga: astorgaShots.map((x, i) => ({
+    id: `astorga-${i}`,
+    src: x.src,
+    alt: x.alt,
+    altEn: astorgaEn[i]?.alt,
+    caption: x.caption,
+    captionEn: astorgaEn[i]?.caption,
   })),
   'fray-sancho': [
     {

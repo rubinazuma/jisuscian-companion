@@ -98,7 +98,7 @@ const history = [
 const subheadingClass =
   'font-serif text-3xl font-semibold tracking-wide md:text-4xl'
 
-export async function SigillumSection({ shots }: { shots: GalleryItem[] }) {
+export async function SigillumSection({ shots, astorga }: { shots: GalleryItem[]; astorga: GalleryItem[] }) {
   const { t, lang } = await getT()
   const en = lang === 'en'
   const facts = en ? gameFactsEn : gameFacts
@@ -107,7 +107,7 @@ export async function SigillumSection({ shots }: { shots: GalleryItem[] }) {
     <section id="sigillum" aria-labelledby="sigillum-titulo" className="border-b">
       <div className="relative isolate overflow-hidden border-b">
         <Image
-          src="/images/sigillum/bestiario.jpg"
+          src="/images/sigillum/bosque-rayos.webp"
           alt=""
           fill
           sizes="100vw"
@@ -227,6 +227,17 @@ export async function SigillumSection({ shots }: { shots: GalleryItem[] }) {
         <div className="flex flex-col gap-10">
           <h3 className={subheadingClass}>{t('Capturas', 'Screenshots')}</h3>
           <GalleryGrid items={shots} />
+        </div>
+
+        <div className="flex flex-col gap-6">
+          <h3 className={subheadingClass}>{t('Astorga, recreada 1:1', 'Astorga, recreated 1:1')}</h3>
+          <p className="max-w-3xl leading-relaxed text-pretty text-muted-foreground">
+            {t(
+              'Astorga está recreada a escala 1:1 dentro de nuestro mapa de 56 km². Estas imágenes muestran sus calles, murallas y edificios en el motor, en versión pre-alfa.',
+              'Astorga is recreated at 1:1 scale inside our 56 km² map. These images show its streets, walls and buildings in the engine, in pre-alpha.',
+            )}
+          </p>
+          <GalleryGrid items={astorga} />
         </div>
 
         <div className="grid gap-12 md:grid-cols-2 md:gap-16">

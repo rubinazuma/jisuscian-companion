@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 }
 
 export default async function Page() {
-  const shots = await getGallery('sigillum')
+  const [shots, astorga] = await Promise.all([getGallery('sigillum'), getGallery('astorga')])
   return (
     <main>
-      <SigillumSection shots={shots} />
+      <SigillumSection shots={shots} astorga={astorga} />
     </main>
   )
 }

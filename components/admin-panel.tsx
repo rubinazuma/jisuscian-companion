@@ -23,9 +23,10 @@ type Post = {
   createdAt: string
 }
 type Subscriber = { email: string; name: string; createdAt: string }
-const galleryKeys: GalleryKey[] = ['sigillum', 'fray-sancho', 'antruejo']
+const galleryKeys: GalleryKey[] = ['sigillum', 'astorga', 'fray-sancho', 'antruejo']
 const galleryLabels: Record<GalleryKey, string> = {
   sigillum: 'SIGILLUM · Capturas',
+  astorga: 'SIGILLUM · Astorga 1:1',
   'fray-sancho': 'Personajes · Fray Sancho',
   antruejo: 'Personajes · Antruejo',
 }

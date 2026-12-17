@@ -20,6 +20,13 @@ export const links = {
   email: 'jisusciangames7@gmail.com',
 } as const
 
+export const explainerVideo = {
+  videoId: 'yFU3R7Zt5u4',
+  url: 'https://www.youtube.com/watch?v=yFU3R7Zt5u4',
+  title: 'SIGILLUM: Las Sombras de Dios — Vídeo explicativo',
+  published: '2026-12-15',
+} as const
+
 export const teaser = {
   videoId: 'nCghax5aI8E',
   title: 'SIGILLUM: Las Sombras de Dios — Teaser',

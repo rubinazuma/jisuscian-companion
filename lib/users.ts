@@ -10,6 +10,8 @@ export type StoredUser = {
   avatarColor?: string
   /** Veces que ha cambiado su nombre de usuario (máximo 2). */
   nameChanges?: number
+  /** Avisos emergentes que ya se le han mostrado. */
+  seenAnnouncements?: string[]
 }
 
 export const normEmail = (e: string) => e.trim().toLowerCase()

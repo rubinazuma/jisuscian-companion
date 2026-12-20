@@ -1,4 +1,4 @@
-import { WelcomePackPopup } from '@/components/welcome-pack-popup'
+import { AnnouncementPopup } from '@/components/announcement-popup'
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Cormorant_Garamond, Montserrat } from 'next/font/google'
@@ -116,7 +116,7 @@ export default async function RootLayout({
             <SiteHeader />
             {children}
             <SiteFooter />
-            <WelcomePackPopup />
+            <AnnouncementPopup />
           </AuthProvider>
         </LangProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}

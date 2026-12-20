@@ -6,6 +6,10 @@ export type StoredUser = {
   password: string
   createdAt: string
   consentAt: string
+  avatar?: string
+  avatarColor?: string
+  /** Veces que ha cambiado su nombre de usuario (máximo 2). */
+  nameChanges?: number
 }
 
 export const normEmail = (e: string) => e.trim().toLowerCase()
@@ -42,4 +46,8 @@ export async function listSubscriberEmails() {
   const emails = await smembers('users:index')
   const flags = await Promise.all(emails.map((e) => get(`unsub:${e}`)))
   return emails.filter((_, i) => !flags[i])
+}
+
+export async function saveUser(user: StoredUser) {
+  await set(`user:${user.email}`, JSON.stringify(user))
 }

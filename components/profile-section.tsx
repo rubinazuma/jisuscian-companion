@@ -7,10 +7,21 @@ import { useLang } from '@/components/lang-provider'
 import { Reveal } from '@/components/reveal'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { UserAvatar } from '@/components/user-avatar'
+import { avatarColors, avatars, DEFAULT_AVATAR_COLOR } from '@/lib/avatars'
 import type { Reward } from '@/lib/rewards'
 import { cn } from '@/lib/utils'
 
-type Profile = { name: string; email: string; createdAt: string; memberNumber?: number }
+type Profile = {
+  name: string
+  email: string
+  createdAt: string
+  memberNumber?: number
+  avatar?: string
+  avatarColor?: string
+  nameChangesLeft: number
+}
 type Data = { admin?: boolean; profile?: Profile; rewards?: Reward[]; error?: string }
 
 export function ProfileSection() {
@@ -91,9 +102,7 @@ export function ProfileSection() {
       {tab === 'profile' && p && (
         <Reveal className="grid gap-6 rounded-lg border bg-card p-6 md:p-8">
           <div className="flex items-center gap-4">
-            <div className="grid size-14 place-items-center rounded-full border border-brand/50 bg-brand/10 font-serif text-2xl font-semibold">
-              {p.name.slice(0, 1).toUpperCase()}
-            </div>
+            <UserAvatar avatar={p.avatar} color={p.avatarColor} name={p.name} className="size-20" />
             <div>
               <p className="text-xl font-semibold">{p.name}</p>
               <p className="text-sm text-muted-foreground">{t('Miembro de JisuscianGames', 'JisuscianGames member')}</p>
@@ -119,6 +128,16 @@ export function ProfileSection() {
             {t('Tienes', 'You have')} {list.length} {list.length === 1 ? t('recompensa', 'reward') : t('recompensas', 'rewards')}{' '}
             {t('vinculadas a tu cuenta.', 'linked to your account.')}
           </p>
+        </Reveal>
+      )}
+
+      {tab === 'profile' && p && (
+        <Reveal>
+          <EditProfile
+            key={p.name + p.avatar + p.avatarColor}
+            profile={p}
+            onSaved={(np) => setData((d) => (d ? { ...d, profile: { ...p, ...np } } : d))}
+          />
         </Reveal>
       )}
 
@@ -154,5 +173,121 @@ export function ProfileSection() {
         </ul>
       )}
     </section>
+  )
+}
+
+function EditProfile({ profile, onSaved }: { profile: Profile; onSaved: (p: Partial<Profile>) => void }) {
+  const { t, lang } = useLang()
+  const { refresh } = useAuth()
+  const [name, setName] = useState(profile.name)
+  const [avatar, setAvatar] = useState(profile.avatar ?? '')
+  const [color, setColor] = useState(profile.avatarColor ?? DEFAULT_AVATAR_COLOR)
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState('')
+  const [err, setErr] = useState('')
+
+  const nameChanged = name.trim() !== profile.name
+  const dirty = nameChanged || avatar !== (profile.avatar ?? '') || color !== (profile.avatarColor ?? DEFAULT_AVATAR_COLOR)
+
+  async function save(e: React.FormEvent) {
+    e.preventDefault()
+    setBusy(true)
+    setErr('')
+    setMsg('')
+    try {
+      const res = await fetch('/api/profile', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...(nameChanged ? { name } : {}), avatar, avatarColor: color }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error ?? t('No se ha podido guardar.', 'Could not save.'))
+      onSaved(data.profile)
+      refresh()
+      setMsg(t('Perfil actualizado.', 'Profile updated.'))
+    } catch (e) {
+      setErr((e as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <form onSubmit={save} className="grid gap-8 rounded-lg border bg-card p-6 md:p-8">
+      <h2 className="font-serif text-2xl font-semibold">{t('Editar perfil', 'Edit profile')}</h2>
+
+      <div className="grid gap-6 md:grid-cols-[auto_1fr] md:gap-10">
+        <UserAvatar avatar={avatar} color={color} name={name || profile.name} className="size-32 md:size-40" />
+
+        <div className="flex flex-col gap-6">
+          <fieldset className="flex flex-col gap-3">
+            <legend className="mb-1 text-sm font-medium">{t('Foto de perfil', 'Profile picture')}</legend>
+            <div className="flex flex-wrap gap-3">
+              {avatars.map((a) => (
+                <button
+                  key={a.id}
+                  type="button"
+                  onClick={() => setAvatar(a.id)}
+                  aria-pressed={avatar === a.id}
+                  aria-label={lang === 'en' ? a.labelEn : a.label}
+                  title={lang === 'en' ? a.labelEn : a.label}
+                  className={cn('rounded-full outline-none ring-offset-2 ring-offset-card transition-shadow focus-visible:ring-2 focus-visible:ring-ring', avatar === a.id && 'ring-2 ring-brand')}
+                >
+                  <UserAvatar avatar={a.id} color={color} name="" className="size-16" />
+                </button>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset className="flex flex-col gap-3">
+            <legend className="mb-1 text-sm font-medium">{t('Color de fondo', 'Background colour')}</legend>
+            <div className="flex flex-wrap items-center gap-2">
+              {avatarColors.map((c) => (
+                <button
+                  key={c.hex}
+                  type="button"
+                  onClick={() => setColor(c.hex)}
+                  aria-pressed={color.toLowerCase() === c.hex}
+                  aria-label={lang === 'en' ? c.labelEn : c.label}
+                  title={lang === 'en' ? c.labelEn : c.label}
+                  className={cn('size-8 rounded-full border border-white/25 outline-none focus-visible:ring-2 focus-visible:ring-ring', color.toLowerCase() === c.hex && 'ring-2 ring-brand ring-offset-2 ring-offset-card')}
+                  style={{ backgroundColor: c.hex }}
+                />
+              ))}
+              <label className="ml-2 flex items-center gap-2 text-sm text-muted-foreground">
+                {t('Otro', 'Custom')}
+                <input
+                  type="color"
+                  value={color}
+                  onChange={(e) => setColor(e.target.value)}
+                  className="h-8 w-10 cursor-pointer rounded border bg-transparent"
+                />
+              </label>
+            </div>
+          </fieldset>
+
+          <label className="flex max-w-sm flex-col gap-1.5 text-sm font-medium">
+            {t('Nombre de usuario', 'Username')}
+            <Input value={name} maxLength={30} onChange={(e) => setName(e.target.value)} />
+            <span className="text-xs font-normal text-muted-foreground">
+              {profile.nameChangesLeft > 0
+                ? t(
+                    `Puedes cambiarlo ${profile.nameChangesLeft} ${profile.nameChangesLeft === 1 ? 'vez' : 'veces'} más.`,
+                    `You can change it ${profile.nameChangesLeft} more ${profile.nameChangesLeft === 1 ? 'time' : 'times'}.`,
+                  )
+                : t('Ya has usado tus 2 cambios de nombre.', 'You have used your 2 name changes.')}
+            </span>
+          </label>
+        </div>
+      </div>
+
+      {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
+      {msg && <p role="status" className="text-sm text-muted-foreground">{msg}</p>}
+      <div>
+        <Button type="submit" size="lg" className="h-11 px-5" disabled={busy || !dirty || (nameChanged && profile.nameChangesLeft === 0)}>
+          {busy ? t('Guardando…', 'Saving…') : t('Guardar cambios', 'Save changes')}
+        </Button>
+      </div>
+    </form>
   )
 }

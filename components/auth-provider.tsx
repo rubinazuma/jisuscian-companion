@@ -29,6 +29,8 @@ type AuthContextValue = {
   ready: boolean
   openAuth: (mode?: Mode) => void
   logout: () => Promise<void>
+  /** Vuelve a leer la sesión (p. ej. tras cambiar el nombre). */
+  refresh: () => void
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
@@ -75,7 +77,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(null)
   }, [])
 
-  const value = useMemo(() => ({ user, ready, openAuth, logout }), [user, ready, openAuth, logout])
+  const refresh = useCallback(() => {
+    fetch('/api/auth/me', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((d) => setUser(d.user ?? null))
+      .catch(() => undefined)
+  }, [])
+
+  const value = useMemo(() => ({ user, ready, openAuth, logout, refresh }), [user, ready, openAuth, logout, refresh])
 
   return (
     <AuthContext.Provider value={value}>

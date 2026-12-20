@@ -27,6 +27,22 @@ export const explainerVideo = {
   published: '2026-12-15',
 } as const
 
+/** Menciones en prensa. */
+export const press = [
+  {
+    outlet: 'Diario de León',
+    url: 'https://www.diariodeleon.es/cultura/261218/2106395/peste-llego-orbigo-4k_amp.html',
+    title: 'Cuando la peste llegó al Órbigo, pero en 4K',
+    author: 'María M. Peña',
+    date: '2026-12-18',
+    section: 'Cultura · Videojuegos',
+    summary:
+      'El periódico recoge el primer vídeo de juego de SIGILLUM: Las Sombras de Dios y explica cómo se vive en primera persona la llegada de la Peste Negra al valle del Órbigo en 1348.',
+    summaryEn:
+      'The newspaper covers the first gameplay video of SIGILLUM: Las Sombras de Dios and explains how the arrival of the Black Death in the Órbigo valley in 1348 is experienced in first person.',
+  },
+] as const
+
 export const teaser = {
   videoId: 'nCghax5aI8E',
   title: 'SIGILLUM: Las Sombras de Dios — Teaser',

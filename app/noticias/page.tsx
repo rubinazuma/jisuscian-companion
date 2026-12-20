@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { PressSection } from '@/components/press-card'
 import { NewsSection } from '@/components/news-section'
 
 export const metadata: Metadata = {
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <main>
+      <PressSection />
       <NewsSection />
     </main>
   )
